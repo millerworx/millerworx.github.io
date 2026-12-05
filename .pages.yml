@@ -1,0 +1,176 @@
+media:
+  input: images/projects
+  output: /images/projects
+  rename: safe
+  extensions:
+    - jpg
+    - jpeg
+    - png
+    - webp
+    - gif
+
+content:
+  - name: projects
+    label: "🎬 Projects"
+    type: collection
+    path: _projects
+    format: yaml-frontmatter
+    exclude:
+      - .gitkeep
+    filename: "{year}-{title}.md"
+    subfolders: false
+    view:
+      fields:
+        - title
+        - category
+        - year
+        - order
+      primary: title
+      sort:
+        - order
+        - year
+        - title
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Project Title
+        type: string
+        required: true
+      - name: category
+        label: Portfolio Page
+        type: select
+        required: true
+        description: "Choose which portfolio page this project appears on."
+        options:
+          values:
+            - Short Form Content
+            - Music Videos
+            - Social Media Content
+            - Personal Projects
+      - name: role
+        label: Role / Credit
+        type: string
+        description: "e.g. Director · DP · Editor"
+      - name: year
+        label: Year
+        type: string
+        description: "e.g. 2026"
+      - name: thumbnail
+        label: Thumbnail / Still
+        type: image
+        description: "Upload a still or poster image for the project card."
+      - name: fit
+        label: Image Framing
+        type: select
+        default: cover
+        description: "Choose 'contain' for posters or vertical 9:16 stills so nothing gets cropped."
+        options:
+          values:
+            - value: cover
+              label: "Fill frame (landscape / standard)"
+            - value: contain
+              label: "Show full frame (poster / vertical)"
+      - name: video_url
+        label: Video / Post Link
+        type: string
+        description: "Full Instagram Reel, YouTube, Vimeo, or other video URL"
+      - name: cta_label
+        label: Button Label
+        type: string
+        default: "Watch on Instagram"
+        description: "e.g. Watch on Instagram, Watch on YouTube, View Poster"
+      - name: summary
+        label: Short Description
+        type: text
+        description: "1–2 crisp sentences describing the project and Reid's role."
+      - name: order
+        label: Display Order
+        type: number
+        default: 10
+        description: "Smaller numbers appear first (1 = top of page)."
+
+  - name: profile
+    label: "👤 Profile & Contact"
+    type: file
+    path: _data/profile.yml
+    format: yaml
+    fields:
+      - name: name
+        label: Name
+        type: string
+      - name: brand
+        label: Studio / Brand Name
+        type: string
+      - name: location_badge
+        label: Location
+        type: string
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: hero_summary
+        label: Hero Bio
+        type: text
+      - name: about_headline
+        label: About Section Headline
+        type: string
+      - name: about_bio
+        label: About Section Bio
+        type: text
+      - name: email
+        label: Contact Email
+        type: string
+      - name: imdb_url
+        label: IMDb URL
+        type: string
+      - name: imdb_display
+        label: IMDb Display Text
+        type: string
+      - name: instagram_company_handle
+        label: Production Instagram Handle
+        type: string
+      - name: instagram_company_url
+        label: Production Instagram URL
+        type: string
+      - name: instagram_personal_handle
+        label: Personal Instagram Handle
+        type: string
+      - name: instagram_personal_url
+        label: Personal Instagram URL
+        type: string
+      - name: contact_headline
+        label: Contact Section Headline
+        type: string
+      - name: contact_subcopy
+        label: Contact Section Subcopy
+        type: text
+
+  - name: experience
+    label: "🎞️ Capabilities & Gear"
+    type: file
+    path: _data/experience.yml
+    format: yaml
+    fields:
+      - name: networks
+        label: Network & Guild Credits
+        type: string
+        list: true
+      - name: tools
+        label: Software & Camera Gear
+        type: string
+        list: true
+      - name: capabilities
+        label: Capabilities Cards
+        type: object
+        list: true
+        fields:
+          - name: number
+            label: Number
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: description
+            label: Description
+            type: text

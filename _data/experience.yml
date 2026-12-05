@@ -1,0 +1,21 @@
+networks:
+  - "FOX"
+  - "NETFLIX"
+  - "CBS"
+  - "SAG-AFTRA"
+tools:
+  - "DaVinci Resolve"
+  - "Adobe Premiere Pro"
+  - "CapCut"
+  - "Blackmagic Design"
+  - "DJI Ronin 4D"
+capabilities:
+  - number: "01"
+    title: "Directing & Filmmaking"
+    description: "End-to-end original short films since 2019, music videos since 2025, and studio behind-the-scenes reels — concept, framing, lighting, and direction built for cinematic impact."
+  - number: "02"
+    title: "Cinematography & Editing"
+    description: "Hands-on camera movement, rhythmic cutting, and color workflows in DaVinci Resolve, Adobe Premiere Pro, and CapCut using Blackmagic Design and DJI Ronin 4D cinema setups."
+  - number: "03"
+    title: "On-Camera Talent & Creative Direction"
+    description: "Working SAG-AFTRA actor since age 13 with credits across Fox, Netflix, and CBS — bringing natural performance instincts, visual direction, and storytelling craft to every frame."

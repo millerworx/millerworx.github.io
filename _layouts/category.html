@@ -1,0 +1,129 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+{% assign cat_projects = site.projects | where: "category", page.category_name | sort: "order" %}
+{% assign sf_count = site.projects | where: "category", "Short Form Content" | size %}
+{% assign mv_count = site.projects | where: "category", "Music Videos" | size %}
+{% assign sm_count = site.projects | where: "category", "Social Media Content" | size %}
+{% assign pp_count = site.projects | where: "category", "Personal Projects" | size %}
+
+<main>
+  <!-- CATEGORY PAGE HEADER -->
+  <section class="page-hero" aria-labelledby="category-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <a href="{{ '/' | relative_url }}" class="back-link">← Back to Home</a>
+
+      <div class="page-hero-row">
+        <div class="page-hero-copy">
+          <span class="eyebrow">{{ page.category_code }} // PORTFOLIO</span>
+          <h1 class="page-hero-title" id="category-title">{{ page.category_name }}</h1>
+          <p class="page-hero-desc">{{ page.category_description }}</p>
+        </div>
+
+        <div class="page-count-badge">
+          {% if cat_projects.size == 0 %}
+            <span class="count-num">00</span>
+            <span class="count-label">RELEASES COMING SOON</span>
+          {% else %}
+            <span class="count-num">{% if cat_projects.size < 10 %}0{% endif %}{{ cat_projects.size }}</span>
+            <span class="count-label">{% if cat_projects.size == 1 %}PROJECT{% else %}PROJECTS{% endif %}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- CATEGORY PAGE SWITCHER -->
+      <nav class="tabs-bar page-switcher" aria-label="Switch portfolio category">
+        <a href="{{ '/short-form-content.html' | relative_url }}" class="tab-btn {% if page.nav_key == 'short-form' %}is-active{% endif %}">
+          Short Form Content <span class="tab-count">{{ sf_count }}</span>
+        </a>
+        <a href="{{ '/music-videos.html' | relative_url }}" class="tab-btn {% if page.nav_key == 'music-videos' %}is-active{% endif %}">
+          Music Videos <span class="tab-count">{{ mv_count }}</span>
+        </a>
+        <a href="{{ '/social-media-content.html' | relative_url }}" class="tab-btn {% if page.nav_key == 'social-media' %}is-active{% endif %}">
+          Social Media Content <span class="tab-count">{{ sm_count }}</span>
+        </a>
+        <a href="{{ '/personal-projects.html' | relative_url }}" class="tab-btn {% if page.nav_key == 'personal-projects' %}is-active{% endif %}">
+          Personal Projects <span class="tab-count">{{ pp_count }}</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section class="section category-work-section" aria-label="{{ page.category_name }} projects">
+    <div class="container">
+      {% if cat_projects.size > 0 %}
+      <div class="projects-grid">
+        {% for project in cat_projects %}
+        <article class="project-card"
+                 data-category="{{ project.category | escape }}"
+                 data-title="{{ project.title | escape }}"
+                 data-role="{{ project.role | escape }}"
+                 data-year="{{ project.year | escape }}"
+                 data-summary="{{ project.summary | escape }}"
+                 data-image="{{ project.thumbnail | relative_url }}"
+                 data-url="{{ project.video_url | escape }}"
+                 data-cta="{{ project.cta_label | default: 'Watch on Instagram' | escape }}">
+          <div class="card-media {% if project.fit == 'contain' %}is-contain{% endif %}">
+            <img src="{{ project.thumbnail | relative_url }}"
+                 alt="{{ project.title | escape }} still"
+                 loading="lazy">
+            <div class="card-overlay">
+              <span class="card-year">{{ project.year }}</span>
+              <button class="quick-view-btn" type="button" aria-label="Quick preview {{ project.title | escape }}">
+                Quick View
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat">{{ project.category }}</span>
+              <span class="card-role">{{ project.role }}</span>
+            </div>
+            <h2 class="card-title">{{ project.title }}</h2>
+            <p class="card-summary">{{ project.summary }}</p>
+            <div class="card-footer">
+              <a href="{{ project.video_url }}" class="card-link" target="_blank" rel="noopener">
+                {{ project.cta_label | default: "Watch on Instagram" }} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <div class="empty-slate">{{ page.category_code }} // {{ page.category_name | upcase }}</div>
+        <h2>{{ page.empty_title }}</h2>
+        <p>{{ page.empty_copy }}</p>
+        <div class="empty-actions">
+          <a href="{{ p.instagram_company_url }}" class="btn btn-primary" target="_blank" rel="noopener">
+            Follow {{ p.instagram_company_handle }} ↗
+          </a>
+          <a href="{{ '/' | relative_url }}" class="btn btn-secondary">
+            Back to Home
+          </a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- MINI CONTACT CTA -->
+  <section class="section compact-cta-section" aria-label="Collaborate with Reid Miller">
+    <div class="container">
+      <div class="compact-cta-bar">
+        <div>
+          <span class="eyebrow">MILLERWORX ENTERTAINMENT // {{ p.location_badge | upcase }}</span>
+          <h2 class="compact-cta-title">Have a shoot, concept, or collaboration in mind?</h2>
+        </div>
+        <div class="compact-cta-actions">
+          <a href="mailto:{{ p.email }}" class="btn btn-primary">{{ p.email }}</a>
+          <a href="{{ p.instagram_company_url }}" class="btn btn-secondary" target="_blank" rel="noopener">{{ p.instagram_company_handle }} ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

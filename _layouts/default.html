@@ -1,0 +1,102 @@
+{% assign p = site.data.profile %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title | default: site.title }}</title>
+  <meta name="description" content="{{ page.description | default: p.hero_summary | default: site.description | escape }}">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:description" content="{{ p.tagline }} · {{ p.location_badge }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ '/images/projects/millerworx-ronin-4d-bts.jpg' | relative_url }}">
+  <link rel="icon" type="image/jpeg" href="{{ '/images/millerworx-logo.jpg' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="{{ '/' | relative_url }}" class="brand-link" aria-label="{{ p.brand }} home">
+        <img src="{{ '/images/millerworx-logo.jpg' | relative_url }}" alt="{{ p.brand }} mark" class="brand-logo" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">MILLERWORX</span>
+          <span class="brand-sub">ENTERTAINMENT</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="{{ '/' | relative_url }}" class="{% if page.nav_key == 'home' %}is-active{% endif %}" {% if page.nav_key == 'home' %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ '/short-form-content.html' | relative_url }}" class="{% if page.nav_key == 'short-form' %}is-active{% endif %}" {% if page.nav_key == 'short-form' %}aria-current="page"{% endif %}>Short Form Content</a>
+        <a href="{{ '/music-videos.html' | relative_url }}" class="{% if page.nav_key == 'music-videos' %}is-active{% endif %}" {% if page.nav_key == 'music-videos' %}aria-current="page"{% endif %}>Music Videos</a>
+        <a href="{{ '/social-media-content.html' | relative_url }}" class="{% if page.nav_key == 'social-media' %}is-active{% endif %}" {% if page.nav_key == 'social-media' %}aria-current="page"{% endif %}>Social Media Content</a>
+        <a href="{{ '/personal-projects.html' | relative_url }}" class="{% if page.nav_key == 'personal-projects' %}is-active{% endif %}" {% if page.nav_key == 'personal-projects' %}aria-current="page"{% endif %}>Personal Projects</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="{{ '/#contact' | relative_url }}" class="btn btn-sm btn-outline">Contact</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="{{ '/' | relative_url }}" class="{% if page.nav_key == 'home' %}is-active{% endif %}">Home</a>
+      <a href="{{ '/short-form-content.html' | relative_url }}" class="{% if page.nav_key == 'short-form' %}is-active{% endif %}">Short Form Content</a>
+      <a href="{{ '/music-videos.html' | relative_url }}" class="{% if page.nav_key == 'music-videos' %}is-active{% endif %}">Music Videos</a>
+      <a href="{{ '/social-media-content.html' | relative_url }}" class="{% if page.nav_key == 'social-media' %}is-active{% endif %}">Social Media Content</a>
+      <a href="{{ '/personal-projects.html' | relative_url }}" class="{% if page.nav_key == 'personal-projects' %}is-active{% endif %}">Personal Projects</a>
+      <a href="{{ '/#contact' | relative_url }}" class="mobile-contact-link">Contact →</a>
+    </div>
+  </header>
+
+  {{ content }}
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="{{ '/images/millerworx-logo.jpg' | relative_url }}" alt="" width="24" height="24">
+        <span>© {{ 'now' | date: "%Y" }} {{ p.name }} · {{ p.brand }}</span>
+      </div>
+      <nav class="footer-nav" aria-label="Portfolio pages">
+        <a href="{{ '/short-form-content.html' | relative_url }}">Short Form</a>
+        <a href="{{ '/music-videos.html' | relative_url }}">Music Videos</a>
+        <a href="{{ '/social-media-content.html' | relative_url }}">Social Media</a>
+        <a href="{{ '/personal-projects.html' | relative_url }}">Personal Projects</a>
+      </nav>
+      <div class="footer-meta">{{ p.location_badge }}</div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-panel">
+      <button class="lightbox-close" type="button" aria-label="Close preview" data-close-lightbox>✕</button>
+      <div class="lightbox-media">
+        <img id="lb-img" src="" alt="">
+      </div>
+      <div class="lightbox-info">
+        <div class="lb-meta">
+          <span id="lb-cat" class="card-cat"></span>
+          <span id="lb-year" class="lb-year"></span>
+        </div>
+        <h3 id="lb-title" class="lb-title"></h3>
+        <p id="lb-role" class="lb-role"></p>
+        <p id="lb-summary" class="lb-summary"></p>
+        <div class="lb-actions">
+          <a id="lb-link" href="#" class="btn btn-primary" target="_blank" rel="noopener">Watch on Instagram ↗</a>
+          <button type="button" class="btn btn-secondary" data-close-lightbox>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ '/script.js' | relative_url }}" defer></script>
+</body>
+</html>

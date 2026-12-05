@@ -1,0 +1,301 @@
+---
+layout: default
+nav_key: home
+title: "Reid Miller — MillerWorx Entertainment | Filmmaker, Director & Cinematographer"
+---
+{% assign p = site.data.profile %}
+{% assign exp = site.data.experience %}
+{% assign sf_projects = site.projects | where: "category", "Short Form Content" | sort: "order" %}
+{% assign mv_projects = site.projects | where: "category", "Music Videos" | sort: "order" %}
+{% assign sm_projects = site.projects | where: "category", "Social Media Content" | sort: "order" %}
+{% assign pp_projects = site.projects | where: "category", "Personal Projects" | sort: "order" %}
+
+<main>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ p.location_badge }}</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-name">{{ p.name }}</span>
+          <span class="hero-brand-line">{{ p.brand }}</span>
+        </h1>
+
+        <p class="hero-tagline">{{ p.tagline }}</p>
+        <p class="hero-summary">{{ p.hero_summary }}</p>
+
+        <div class="hero-ctas">
+          <a href="#work" class="btn btn-primary">Explore Work <span aria-hidden="true">↓</span></a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          <a href="{{ p.imdb_url }}" class="btn btn-ghost" target="_blank" rel="noopener">IMDb ↗</a>
+        </div>
+
+        <div class="hero-meta-strip">
+          <div class="meta-item">
+            <span class="meta-label">ON-CAMERA ROOTS</span>
+            <span class="meta-val">Fox · Netflix · CBS</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">PRODUCTION FOCUS</span>
+            <span class="meta-val">Short Films · Music Videos · Visual Direction</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Featured stills from Reid Miller and MillerWorx Entertainment">
+        <div class="slate-frame slate-main">
+          <div class="slate-bar">
+            <span>REEL // 01</span>
+            <span>DJI RONIN 4D · BLACKMAGIC</span>
+          </div>
+          <img src="{{ '/images/projects/millerworx-ronin-4d-bts.jpg' | relative_url }}" alt="Reid Miller filming behind the scenes with a DJI Ronin 4D camera rig" width="720" height="720">
+        </div>
+        <div class="hero-subframes">
+          <div class="slate-frame slate-sub">
+            <img src="{{ '/images/reid-acting-still-1.jpg' | relative_url }}" alt="Reid Miller film still" width="480" height="360">
+            <span class="frame-caption">SAG-AFTRA · FILM &amp; TV</span>
+          </div>
+          <div class="slate-frame slate-sub slate-logo-card">
+            <img src="{{ '/images/millerworx-logo.jpg' | relative_url }}" alt="MillerWorx Entertainment official emblem" width="480" height="480">
+            <span class="frame-caption">MILLERWORX // LA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NETWORK & CREDITS RIBBON -->
+  <section class="credits-ribbon" aria-label="Acting credits and guild">
+    <div class="container ribbon-inner">
+      <span class="ribbon-label">ACTING ROOTS</span>
+      <ul class="network-list">
+        {% for net in exp.networks %}
+        <li>{{ net }}</li>
+        {% endfor %}
+      </ul>
+      <a href="{{ p.imdb_url }}" class="ribbon-link" target="_blank" rel="noopener">{{ p.imdb_display }} ↗</a>
+    </div>
+  </section>
+
+  <!-- 01 // EXPLORE WORK — 4-CARD DIRECTORY -->
+  <section class="section work-section" id="work" aria-labelledby="work-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 // EXPLORE WORK</span>
+          <h2 class="section-title" id="work-heading">Portfolio Collections</h2>
+        </div>
+        <a href="{{ p.instagram_company_url }}" class="ig-pill" target="_blank" rel="noopener">
+          <span>{{ p.instagram_company_handle }}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="directory-grid">
+        <!-- Short Form Content -->
+        <a href="{{ '/short-form-content.html' | relative_url }}" class="dir-card">
+          <div class="dir-media">
+            {% assign sf_cover = sf_projects | first %}
+            {% if sf_cover and sf_cover.thumbnail %}
+              <img src="{{ sf_cover.thumbnail | relative_url }}" alt="Short Form Content preview" loading="lazy">
+            {% else %}
+              <img src="{{ '/images/projects/millerworx-ronin-4d-bts.jpg' | relative_url }}" alt="Short Form Content preview" loading="lazy">
+            {% endif %}
+            <div class="dir-media-fade" aria-hidden="true"></div>
+            <span class="dir-index">REEL // 01</span>
+            <span class="dir-count">
+              {% if sf_projects.size == 0 %}Coming Soon{% elsif sf_projects.size == 1 %}1 Project{% else %}{{ sf_projects.size }} Projects{% endif %}
+            </span>
+          </div>
+          <div class="dir-body">
+            <h3 class="dir-title">Short Form Content</h3>
+            <p class="dir-desc">Short films, studio behind-the-scenes reels, and dynamic motion pieces shot and edited end-to-end.</p>
+            <span class="dir-cta">View Collection <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <!-- Music Videos -->
+        <a href="{{ '/music-videos.html' | relative_url }}" class="dir-card">
+          <div class="dir-media {% if mv_projects.size == 0 %}dir-media-slate{% endif %}">
+            {% assign mv_cover = mv_projects | first %}
+            {% if mv_cover and mv_cover.thumbnail %}
+              <img src="{{ mv_cover.thumbnail | relative_url }}" alt="Music Videos preview" loading="lazy">
+              <div class="dir-media-fade" aria-hidden="true"></div>
+            {% else %}
+              <div class="dir-slate-art" aria-hidden="true">
+                <span class="slate-art-code">MILLERWORX // 2025–PRESENT</span>
+                <span class="slate-art-word">MUSIC VIDEOS</span>
+                <span class="slate-art-sub">DIRECTED · SHOT · EDITED</span>
+              </div>
+            {% endif %}
+            <span class="dir-index">REEL // 02</span>
+            <span class="dir-count">
+              {% if mv_projects.size == 0 %}Coming Soon{% elsif mv_projects.size == 1 %}1 Project{% else %}{{ mv_projects.size }} Projects{% endif %}
+            </span>
+          </div>
+          <div class="dir-body">
+            <h3 class="dir-title">Music Videos</h3>
+            <p class="dir-desc">Independent music videos directed, filmed, and cut from concept through final delivery.</p>
+            <span class="dir-cta">View Collection <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <!-- Social Media Content -->
+        <a href="{{ '/social-media-content.html' | relative_url }}" class="dir-card">
+          <div class="dir-media">
+            {% assign sm_cover = sm_projects | first %}
+            {% if sm_cover and sm_cover.thumbnail %}
+              <img src="{{ sm_cover.thumbnail | relative_url }}" alt="Social Media Content preview" loading="lazy">
+            {% else %}
+              <img src="{{ '/images/projects/capturez-kenzie-elizabeth.jpg' | relative_url }}" alt="Social Media Content preview" loading="lazy">
+            {% endif %}
+            <div class="dir-media-fade" aria-hidden="true"></div>
+            <span class="dir-index">REEL // 03</span>
+            <span class="dir-count">
+              {% if sm_projects.size == 0 %}Coming Soon{% elsif sm_projects.size == 1 %}1 Project{% else %}{{ sm_projects.size }} Projects{% endif %}
+            </span>
+          </div>
+          <div class="dir-body">
+            <h3 class="dir-title">Social Media Content</h3>
+            <p class="dir-desc">Vertical artist reels, editorial promos, and behind-the-scenes cuts built to hold attention.</p>
+            <span class="dir-cta">View Collection <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <!-- Personal Projects -->
+        <a href="{{ '/personal-projects.html' | relative_url }}" class="dir-card">
+          <div class="dir-media">
+            {% assign pp_cover = pp_projects | first %}
+            {% if pp_cover and pp_cover.thumbnail %}
+              <img src="{{ pp_cover.thumbnail | relative_url }}" alt="Personal Projects preview" loading="lazy">
+            {% else %}
+              <img src="{{ '/images/projects/fight-test-vfx-short.jpg' | relative_url }}" alt="Personal Projects preview" loading="lazy">
+            {% endif %}
+            <div class="dir-media-fade" aria-hidden="true"></div>
+            <span class="dir-index">REEL // 04</span>
+            <span class="dir-count">
+              {% if pp_projects.size == 0 %}Coming Soon{% elsif pp_projects.size == 1 %}1 Project{% else %}{{ pp_projects.size }} Projects{% endif %}
+            </span>
+          </div>
+          <div class="dir-body">
+            <h3 class="dir-title">Personal Projects</h3>
+            <p class="dir-desc">Original indie shorts, stunt and VFX tests, and creative studio identity pieces from MillerWorx.</p>
+            <span class="dir-cta">View Collection <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 // CAPABILITIES & GEAR -->
+  <section class="section capabilities-section" id="capabilities" aria-labelledby="cap-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 // CRAFT &amp; WORKFLOW</span>
+          <h2 class="section-title" id="cap-heading">Capabilities &amp; Gear</h2>
+        </div>
+        <span class="head-note">End-to-end production · {{ p.location_badge }}</span>
+      </div>
+
+      <div class="cap-grid cap-grid-3">
+        {% for cap in exp.capabilities %}
+        <article class="cap-card">
+          <span class="cap-num">{{ cap.number }}</span>
+          <h3 class="cap-title">{{ cap.title }}</h3>
+          <p class="cap-desc">{{ cap.description }}</p>
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="tools-strip" aria-label="Software and camera gear">
+        <span class="tools-label">GEAR &amp; STACK</span>
+        <div class="tools-pills">
+          {% for tool in exp.tools %}
+          <span class="tool-pill">{{ tool }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 // ABOUT MILLERWORX -->
+  <section class="section about-section" id="about" aria-labelledby="about-heading">
+    <div class="container about-layout">
+      <div class="about-visual">
+        <div class="credits-still">
+          <img src="{{ '/images/reid-acting-still-2.jpg' | relative_url }}" alt="Reid Miller on set film still" width="640" height="361" loading="lazy">
+          <span>FILM &amp; TV // SAG-AFTRA SINCE 2011</span>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <span class="eyebrow">03 // THE FILMMAKER</span>
+        <h2 class="section-title" id="about-heading">{{ p.about_headline }}</h2>
+        <p class="about-bio">{{ p.about_bio }}</p>
+
+        <div class="about-highlights">
+          <div class="highlight-stat">
+            <span class="stat-label">FOUNDED</span>
+            <span class="stat-value">MillerWorx Entertainment · LA</span>
+          </div>
+          <div class="highlight-stat">
+            <span class="stat-label">SCREEN CREDITS</span>
+            <span class="stat-value">Fox · Netflix · CBS</span>
+          </div>
+          <div class="highlight-stat">
+            <span class="stat-label">DIRECTING &amp; POST</span>
+            <span class="stat-value">Short Films (2019–Present) · Music Videos (2025–Present)</span>
+          </div>
+        </div>
+
+        <div class="about-actions">
+          <a href="{{ p.imdb_url }}" class="btn btn-primary" target="_blank" rel="noopener">
+            View IMDb Profile ↗
+          </a>
+          <a href="{{ p.instagram_company_url }}" class="btn btn-secondary" target="_blank" rel="noopener">
+            {{ p.instagram_company_handle }} ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 // CONTACT -->
+  <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="contact-card">
+        <div class="contact-glow" aria-hidden="true"></div>
+        <span class="eyebrow">04 // INQUIRIES &amp; COLLABORATIONS</span>
+        <h2 class="contact-title" id="contact-heading">{{ p.contact_headline }}</h2>
+        <p class="contact-copy">{{ p.contact_subcopy }}</p>
+
+        <div class="contact-grid contact-grid-3">
+          <a href="mailto:{{ p.email }}" class="contact-tile">
+            <span class="tile-label">EMAIL</span>
+            <span class="tile-value">{{ p.email }}</span>
+          </a>
+          <a href="{{ p.instagram_company_url }}" class="contact-tile" target="_blank" rel="noopener">
+            <span class="tile-label">PRODUCTION INSTAGRAM</span>
+            <span class="tile-value">{{ p.instagram_company_handle }} ↗</span>
+          </a>
+          <a href="{{ p.imdb_url }}" class="contact-tile" target="_blank" rel="noopener">
+            <span class="tile-label">IMDB CREDITS</span>
+            <span class="tile-value">{{ p.imdb_display }} ↗</span>
+          </a>
+        </div>
+
+        <div class="contact-bottom-row">
+          <a href="{{ p.instagram_personal_url }}" class="subtle-link" target="_blank" rel="noopener">
+            Personal IG: {{ p.instagram_personal_handle }} ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

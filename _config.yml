@@ -1,0 +1,16 @@
+title: "Reid Miller — MillerWorx Entertainment"
+description: "Los Angeles filmmaker, director, cinematographer, editor, and SAG-AFTRA actor (Fox, Netflix, CBS)."
+url: "https://millerworx.github.io"
+baseurl: ""
+timezone: America/Los_Angeles
+markdown: kramdown
+collections:
+  projects:
+    output: false
+exclude:
+  - README.md
+  - .pages.yml
+  - test
+  - node_modules
+  - Gemfile
+  - Gemfile.lock
