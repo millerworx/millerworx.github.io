@@ -55,7 +55,7 @@ layout: default
   <section class="section category-work-section" aria-label="{{ page.category_name }} projects">
     <div class="container">
       {% if cat_projects.size > 0 %}
-      <div class="projects-grid">
+      <div class="projects-grid {% if cat_projects.size <= 2 %}projects-grid--2{% endif %}">
         {% for project in cat_projects %}
         <article class="project-card"
                  data-category="{{ project.category | escape }}"
@@ -66,38 +66,44 @@ layout: default
                  data-image="{{ project.thumbnail | relative_url }}"
                  data-url="{{ project.video_url | escape }}"
                  data-cta="{{ project.cta_label | default: 'Watch on Instagram' | escape }}">
-          <div class="card-media {% if project.fit == 'contain' %}is-contain{% endif %}">
-            <img src="{{ project.thumbnail | relative_url }}"
-                 alt="{{ project.title | escape }} still"
-                 loading="lazy">
-            <div class="card-overlay">
-              <span class="card-year">{{ project.year }}</span>
-              <button class="quick-view-btn" type="button" aria-label="Quick preview {{ project.title | escape }}">
-                Quick View
-              </button>
+          <button class="card-media-trigger" type="button" aria-label="Quick preview {{ project.title | escape }}">
+            <div class="card-media {% if project.fit == 'contain' %}is-contain{% endif %}">
+              {% if project.fit == 'contain' %}
+              <img src="{{ project.thumbnail | relative_url }}" alt="" class="media-backdrop" aria-hidden="true" loading="lazy">
+              {% endif %}
+              <img src="{{ project.thumbnail | relative_url }}"
+                   alt="{{ project.title | escape }} still"
+                   class="media-main"
+                   loading="lazy">
+              <div class="media-overlay">
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </div>
+              <span class="card-year-pill">{{ project.year }}</span>
             </div>
-          </div>
+          </button>
+
           <div class="card-body">
-            <div class="card-meta">
+            <div class="card-meta-row">
               <span class="card-cat">{{ project.category }}</span>
-              <span class="card-role">{{ project.role }}</span>
             </div>
             <h2 class="card-title">{{ project.title }}</h2>
+            <p class="card-role">{{ project.role }}</p>
             <p class="card-summary">{{ project.summary }}</p>
             <div class="card-footer">
               <a href="{{ project.video_url }}" class="card-link" target="_blank" rel="noopener">
                 {{ project.cta_label | default: "Watch on Instagram" }} <span aria-hidden="true">↗</span>
               </a>
+              <button class="card-preview-btn" type="button">Quick View</button>
             </div>
           </div>
         </article>
         {% endfor %}
       </div>
       {% else %}
-      <div class="empty-state">
-        <div class="empty-slate">{{ page.category_code }} // {{ page.category_name | upcase }}</div>
-        <h2>{{ page.empty_title }}</h2>
-        <p>{{ page.empty_copy }}</p>
+      <div class="empty-tab-state">
+        <div class="empty-slate-tag">{{ page.category_code }} // {{ page.category_name | upcase }}</div>
+        <h2 class="empty-title">{{ page.empty_title }}</h2>
+        <p class="empty-copy">{{ page.empty_copy }}</p>
         <div class="empty-actions">
           <a href="{{ p.instagram_company_url }}" class="btn btn-primary" target="_blank" rel="noopener">
             Follow {{ p.instagram_company_handle }} ↗

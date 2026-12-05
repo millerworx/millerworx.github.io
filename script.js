@@ -48,17 +48,12 @@
   }
 
   document.querySelectorAll(".project-card").forEach((card) => {
-    const qv = card.querySelector(".quick-view-btn");
-    const media = card.querySelector(".card-media");
-    if (qv) {
-      qv.addEventListener("click", (e) => {
+    card.querySelectorAll(".card-media-trigger, .card-preview-btn").forEach((trigger) => {
+      trigger.addEventListener("click", (e) => {
         e.stopPropagation();
         openLightbox(card);
       });
-    }
-    if (media) {
-      media.addEventListener("click", () => openLightbox(card));
-    }
+    });
   });
 
   if (lightbox) {
